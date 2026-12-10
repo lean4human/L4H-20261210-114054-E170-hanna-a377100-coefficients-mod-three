@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero is fixed to zero, and degree one is fixed to one. The coefficient claim begins with degree one, the first index in OFFSET.",
+      "clause": "normalization",
+      "conclusion": "The two equalities constrain the series class. Coefficient integrality and residue one are conclusions deduced for members of that class after imposing the equation.",
+      "definitions": "The expansion starting at n = 1 specifies zero constant coefficient. The initial x in the entry’s example specifies linear coefficient one, as encoded by coeff 1 A = 1.",
+      "dependencies": "The Lean conditions use the constant and degree-one coefficients of PowerSeries ℚ. Extracting degree one agrees with the source example and does not rely on a numerical evaluation of A.",
+      "hypotheses": "The normalization comprises exactly the two stated coefficient equalities. The source sequence has integral entries, while the target tests rational candidates and establishes their coefficient integrality in the conclusion.",
+      "nonvacuity": "These two conditions already admit the series x as a normalized series before the generating equation is imposed. Existence with the full equation is a separate target conjunct.",
+      "quantifiers": "The predicate accepts any rational formal power series A. Both the witness and the subsequent universally quantified series must satisfy this same predicate.",
+      "scope_and_credit": "The series expansion is in Hanna’s A377100 FORMULA and the linear term is supplied by EXAMPLE. TrureTuring’s fixed IsGF formalizes their combination.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The numerator begins at order three and the denominator at order two. The leading term of the quotient is X, consistent with the absence of a constant term.",
+      "clause": "generating-equation",
+      "conclusion": "The entire sum of quotient and square equals A. The quotient has A(X cubed) in the numerator and A(X squared) in the denominator, exactly as in FORMULA (1).",
+      "definitions": "Substituting the monomials X cubed and X squared into A gives the numerator and denominator, respectively. The square in the additive term is the square of A in the Laurent field.",
+      "dependencies": "The definition uses formal substitution and the natural map to LaurentSeries ℚ before division. The frozen equation coincides word for word with the body of the fixed upstream IsGF.",
+      "hypotheses": "Both substitutions have zero constant term and use positive exponents. With the two normalization conditions the denominator has leading term X squared and therefore can be divided into the numerator.",
+      "nonvacuity": "The quotient is defined for every normalized candidate. The existence conjunct separately asserts that some candidate actually satisfies the complete identity.",
+      "quantifiers": "The equation is an identity of formal series for each A used by the existence or universal conjunct. No evaluation at individual rational or real arguments is needed.",
+      "scope_and_credit": "The identity is from NAME and FORMULA (1) of Hanna’s A377100 entry. FORMULA (2) and (3) give rearrangements and add no distinct proof obligation here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no degree-zero congruence to prove. At index one normalization yields coefficient one, and the denominator’s order two does not exclude that index.",
+      "clause": "quotient-and-index",
+      "conclusion": "The division uses the intended Laurent quotient, and the coefficient theorem covers every natural index at least one. These match the frozen assumptions.",
+      "definitions": "LaurentSeries ℚ supports division by the substituted series. The denominator is the embedded rational series A(X squared), whose leading coefficient is one in degree two.",
+      "dependencies": "The Laurent coercion in the anchored denominator sets the division type. The earlier normalization and later index bound in Target supply the associated nonzero and domain conditions.",
+      "hypotheses": "The normalization supplies the nonzero denominator automatically. The starting index one is recorded by the lower bound in the universal clause.",
+      "nonvacuity": "The degree-two coefficient of A(X squared) is one for any normalized A, so even though Lean division is total, the denominator here always falls within ordinary field division.",
+      "quantifiers": "The field convention and nonzero denominator apply to every normalized candidate. The indexing convention applies to all degrees in the congruence conclusion.",
+      "scope_and_credit": "FORMULA (1) provides the quotient and OFFSET provides the first index. The rational Laurent field is the explicit formal interpretation of the quoted equation in the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero series cannot witness the clause because its coefficient of X is zero. A witness must have constant term zero and linear term one.",
+      "clause": "existence",
+      "conclusion": "The first conjunct explicitly establishes at least one generating series. It requires existence and adds no separate uniqueness conclusion.",
+      "definitions": "The existential conjunct uses hannaA377100IsGF, which is the zero constant term and unit linear term together with the rational Laurent identity.",
+      "dependencies": "The target uses only the normalized-series predicate in its existential conjunct. Upstream claim has the same conjunct and result supplies the corresponding witness.",
+      "hypotheses": "The witness satisfies all defining equalities of the normalized generating function. The existential clause has no input series or added conditions on its coefficients.",
+      "nonvacuity": "This conjunct establishes that the class used by the universal implication is inhabited. The source states a generating function and begins its example with the required normalization.",
+      "quantifiers": "One rational formal power series is required as a witness. Its predicate is independent of the later universal binder and includes both normalization and the full equation.",
+      "scope_and_credit": "Existence makes explicit the generating series presupposed in Hanna’s entry. The fixed formal result by TrureTuring supplies existence and the congruence together.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one is included and agrees with normalization. Index zero is excluded and has coefficient zero. The quantifier includes indices beyond the 2305 reported checks.",
+      "clause": "coefficient-congruence",
+      "conclusion": "Each positive-index coefficient equals an integer whose residue modulo three is one. This proves the positive conjecture in the precise direction stated in COMMENTS.",
+      "definitions": "PowerSeries.coeff n A is the source coefficient a(n). Equality with the rational cast of an integer records integrality, and Int.ModEq 3 m 1 records residue one.",
+      "dependencies": "The frozen coefficient equality inserts the rational cast explicitly. Upstream inserts the same coercion and writes integer modular equivalence with ZMOD notation.",
+      "hypotheses": "The implication assumes exactly hannaA377100IsGF and positive index. It introduces no truncation, upper bound or requirement of integral coefficients on input.",
+      "nonvacuity": "The existence conjunct supplies a normalized series to which the universal claim applies. Its full index range contains every positive integer, starting at one.",
+      "quantifiers": "The target quantifies first over every normalized A, then over every n in ℕ with 1 ≤ n. The integer m is chosen after both binders, for each such coefficient.",
+      "scope_and_credit": "Hanna’s COMMENTS line states the conjecture and credits the finite check in the entry. TrureTuring’s fixed result proves the full correspondence for A377100. Kotesovec’s asymptotic is separate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9f97ccafb552e8a83d4641885ba74e22c0dae2da5e36cc67dc4f2e9be0b3c75b",
+  "repository": "lean4human/L4H-20261210-114054-E170-hanna-a377100-coefficients-mod-three",
+  "reviewer_operation": "site-review-5VdSrBScOgpcgUTixdinYBSXF-s2z3e0FNSyO8XSqik",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A377100 COMMENTS conjecture, the NAME and FORMULA (1) identity, the OFFSET and EXAMPLE normalization, and the series expansion in FORMULA are all accounted for. The five clauses cover every obligation in the frozen manuscript and Lean target, including explicit nonvacuous existence, the quotient convention and nonzero divisor, and the universal integrality and congruence at all positive indices. The other numbered formulas restate the generating identity. Kotesovec’s coefficient asymptotic is an independent claim in FORMULA, and A274479 has a different defining equation and a separate Catalan-ratio question.",
+  "source_digest": "b16be04485abf96a1a147de65a8b783c279f5c5be35c983489c60ca935bda8a5",
+  "target_id": "proposition"
+}
