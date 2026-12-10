@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-114054-E170-hanna-a377100-coefficients-mod-three",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be a formal power series over $\\mathbb{Q}$, normalized by $A(0)=0$ and $[x]A(x)=1$. Consider the generating equation\n$$\nA(x)=\\frac{A(x^3)}{A(x^2)}+A(x)^2.\n$$\nProve that a normalized solution exists and that for every normalized solution and every positive integer $n$, the coefficient $a(n)=[x^n]A(x)$ is an integer congruent to $1$ modulo $3$.",
+          "title": "Hanna’s coefficient congruence modulo 3 for OEIS A377100",
+          "value": "The coefficient congruence identifies the full reduction of $A(x)$ modulo $3$ with $x/(1-x)$ in $\\mathbb{F}_3[[x]]$."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 1}a(n)x^n$ 为 $\\mathbb{Q}$ 上的形式幂级数，满足归一化条件 $A(0)=0$ 与 $[x]A(x)=1$。考虑生成方程\n$$\nA(x)=\\frac{A(x^3)}{A(x^2)}+A(x)^2.\n$$\n证明归一化解存在，且对每个归一化解及每个正整数 $n$，系数 $a(n)=[x^n]A(x)$ 都是整数，并且模 $3$ 同余于 $1$。",
+          "title": "OEIS A377100 中 Hanna 的系数模 3 同余猜想",
+          "value": "该系数同余将 $A(x)$ 模 $3$ 的约化确定为 $\\mathbb{F}_3[[x]]$ 中的 $x/(1-x)$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "COMMENTS, “Conjecture: a(n) == 1 (mod 3) for n >= 1, which has been verified for the initial 2305 terms.” The equation appears in NAME and FORMULA (1). See OFFSET and the opening EXAMPLE for the normalization.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the coefficient congruence in OEIS A377100. The cited TrureTuring theorem proves existence of a normalized rational solution and the integral residue-one conclusion at every positive index for every normalized solution.",
+        "revision": "9375b8188c4ba137d5e86b02691fd2861608060e",
+        "sha256": "b16be04485abf96a1a147de65a8b783c279f5c5be35c983489c60ca935bda8a5"
+      },
+      "state": "preparing",
+      "target_digest": "1e8181e7f08af9bce2a9adbf9df5f0938a01fbb7e0f0b07b626fce31fa2675a9"
+    }
+  }
 }
