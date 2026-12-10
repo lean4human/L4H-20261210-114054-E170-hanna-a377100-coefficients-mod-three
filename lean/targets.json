@@ -24,6 +24,30 @@
           "value": "该系数同余将 $A(x)$ 模 $3$ 的约化确定为 $\\mathbb{F}_3[[x]]$ 中的 $x/(1-x)$。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero is normalized to zero and omitted from the congruence. Degree one is included and normalized to one. The leading term X squared makes the divisor nonzero.",
+        "correspondence": {
+          "conclusion": "At least one such series exists. For every such series and every positive index, its coefficient equals the rational cast of an integer congruent to one modulo three.",
+          "correspondence": "The exact frozen prose and Lean spans account for normalization, the quotient identity and its field, the existential witness, and the universally quantified integral congruence.",
+          "definitions": "The coefficients are those of a rational power series A, and the quotient is taken in the rational Laurent-series field. The monomial substitutions appear explicitly in Lean.",
+          "hypotheses": "The series has constant coefficient zero and linear coefficient one and satisfies the displayed equation. The coefficient assertion uses every positive index of every such series.",
+          "reviewer": "site-review-5VdSrBScOgpcgUTixdinYBSXF-s2z3e0FNSyO8XSqik",
+          "scope": "The review covers Hanna’s A377100 coefficient conjecture at the normalized quotient equation. The Kotesovec asymptotic in FORMULA and the A274479 congruence and Catalan ratio are independently located.",
+          "source_statement": "A377100 COMMENTS states “Conjecture: a(n) == 1 (mod 3) for n >= 1, which has been verified for the initial 2305 terms.” NAME and FORMULA (1) give the identity. OFFSET and EXAMPLE identify the normalization."
+        },
+        "dependencies": "Frozen Target imports Mathlib for formal power series, Laurent series, and integer modular equivalence. The separately cited pinned TrureTuring declaration proves the proposition without any extra premise.",
+        "domains": "A ranges over PowerSeries ℚ, its quotient equation lives in LaurentSeries ℚ, n ranges over positive natural indices, and the modular witness m is an integer.",
+        "evidence": {
+          "audit_sha256": "67a6b022300c44f3b48a33fca3a11f8dbd7f91557197a2c04d7cff47b11d9fa2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9f97ccafb552e8a83d4641885ba74e22c0dae2da5e36cc67dc4f2e9be0b3c75b"
+        },
+        "nonvacuity": "The first conjunct establishes the existence of a normalized series satisfying the full quotient identity. It makes explicit the generating series that the OEIS entry describes.",
+        "preparer": "site-publication-9375b8188c4ba137d5e86b02691fd2861608060e",
+        "reviewer": "site-review-5VdSrBScOgpcgUTixdinYBSXF-s2z3e0FNSyO8XSqik",
+        "source_sha256": "b16be04485abf96a1a147de65a8b783c279f5c5be35c983489c60ca935bda8a5",
+        "target_digest": "1e8181e7f08af9bce2a9adbf9df5f0938a01fbb7e0f0b07b626fce31fa2675a9"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "9375b8188c4ba137d5e86b02691fd2861608060e",
         "sha256": "b16be04485abf96a1a147de65a8b783c279f5c5be35c983489c60ca935bda8a5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1e8181e7f08af9bce2a9adbf9df5f0938a01fbb7e0f0b07b626fce31fa2675a9"
     }
   }
