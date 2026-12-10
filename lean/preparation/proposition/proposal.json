@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be a formal power series over $\\mathbb{Q}$, normalized by $A(0)=0$ and $[x]A(x)=1$.",
+      "id": "normalization",
+      "lean_fragment": "def hannaA377100IsGF (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 0 ∧ coeff 1 A = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA(x)=\\frac{A(x^3)}{A(x^2)}+A(x)^2.\n$$",
+      "id": "generating-equation",
+      "lean_fragment": "    (A : LaurentSeries ℚ) =\n      (PowerSeries.subst (X ^ 3 : PowerSeries ℚ) A : LaurentSeries ℚ) /\n          (PowerSeries.subst (X ^ 2 : PowerSeries ℚ) A : LaurentSeries ℚ) +\n        (A : LaurentSeries ℚ) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The quotient is taken in the Laurent series field $\\mathbb{Q}((x))$. The normalization makes $x^2$ the leading term of $A(x^2)$, so the denominator is nonzero. The sequence starts at index $1$.",
+      "id": "quotient-and-index",
+      "lean_fragment": "(PowerSeries.subst (X ^ 2 : PowerSeries ℚ) A : LaurentSeries ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that a normalized solution exists",
+      "id": "existence",
+      "lean_fragment": "(∃ A : PowerSeries ℚ, hannaA377100IsGF A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every normalized solution and every positive integer $n$, the coefficient $a(n)=[x^n]A(x)$ is an integer congruent to $1$ modulo $3$.",
+      "id": "coefficient-congruence",
+      "lean_fragment": "∀ A : PowerSeries ℚ, hannaA377100IsGF A →\n      ∀ n : ℕ, 1 ≤ n → ∃ m : ℤ, coeff n A = (m : ℚ) ∧ Int.ModEq 3 m 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9375b8188c4ba137d5e86b02691fd2861608060e",
+  "reading": {
+    "en": {
+      "contribution": "The target states existence of the normalized rational series and derives integer coefficients of residue one at every positive index for every normalized solution of the equation.",
+      "credit": "Paul D. Hanna’s A377100 entry gives the defining equation and poses the coefficient congruence. It reports checking 2305 terms. The cited fixed TrureTuring declaration gives the full formal proof.",
+      "motivation": "The quotient equation defines the generating series of OEIS A377100. Knowing the residue of each coefficient determines its entire reduction modulo three as the geometric series with zero constant term.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be a formal power series over $\\mathbb{Q}$, normalized by $A(0)=0$ and $[x]A(x)=1$. Consider the generating equation\n$$\nA(x)=\\frac{A(x^3)}{A(x^2)}+A(x)^2.\n$$\nProve that a normalized solution exists and that for every normalized solution and every positive integer $n$, the coefficient $a(n)=[x^n]A(x)$ is an integer congruent to $1$ modulo $3$.",
+      "title": "Hanna’s coefficient congruence modulo 3 for OEIS A377100"
+    },
+    "zh": {
+      "contribution": "目标明确要求归一化的有理形式幂级数解存在，并对每个归一化解的每个正次系数断言其为整数且模三同余于一。",
+      "credit": "Paul D. Hanna 在 A377100 条目给出生成方程并提出系数同余猜想。条目记载前 2305 项经过检验，所引 TrureTuring 固定声明给出完整形式化证明。",
+      "motivation": "生成方程定义了 OEIS A377100 的生成级数。确定所有正次系数的同余类，就能把整个级数模三约化为常数项为零的几何级数。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 1}a(n)x^n$ 为 $\\mathbb{Q}$ 上的形式幂级数，满足归一化条件 $A(0)=0$ 与 $[x]A(x)=1$。考虑生成方程\n$$\nA(x)=\\frac{A(x^3)}{A(x^2)}+A(x)^2.\n$$\n证明归一化解存在，且对每个归一化解及每个正整数 $n$，系数 $a(n)=[x^n]A(x)$ 都是整数，并且模 $3$ 同余于 $1$。",
+      "title": "OEIS A377100 中 Hanna 的系数模 3 同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-114054-E170-hanna-a377100-coefficients-mod-three",
+  "review_scope": {
+    "boundary_cases": "Degree zero is normalized to zero and omitted from the congruence. Degree one is included and normalized to one. The leading term X squared makes the divisor nonzero.",
+    "correspondence": {
+      "conclusion": "At least one such series exists. For every such series and every positive index, its coefficient equals the rational cast of an integer congruent to one modulo three.",
+      "correspondence": "The exact frozen prose and Lean spans account for normalization, the quotient identity and its field, the existential witness, and the universally quantified integral congruence.",
+      "definitions": "The coefficients are those of a rational power series A, and the quotient is taken in the rational Laurent-series field. The monomial substitutions appear explicitly in Lean.",
+      "hypotheses": "The series has constant coefficient zero and linear coefficient one and satisfies the displayed equation. The coefficient assertion uses every positive index of every such series.",
+      "reviewer": "site-review-5VdSrBScOgpcgUTixdinYBSXF-s2z3e0FNSyO8XSqik",
+      "scope": "The review covers Hanna’s A377100 coefficient conjecture at the normalized quotient equation. The Kotesovec asymptotic in FORMULA and the A274479 congruence and Catalan ratio are independently located.",
+      "source_statement": "A377100 COMMENTS states “Conjecture: a(n) == 1 (mod 3) for n >= 1, which has been verified for the initial 2305 terms.” NAME and FORMULA (1) give the identity. OFFSET and EXAMPLE identify the normalization."
+    },
+    "dependencies": "Frozen Target imports Mathlib for formal power series, Laurent series, and integer modular equivalence. The separately cited pinned TrureTuring declaration proves the proposition without any extra premise.",
+    "domains": "A ranges over PowerSeries ℚ, its quotient equation lives in LaurentSeries ℚ, n ranges over positive natural indices, and the modular witness m is an integer.",
+    "nonvacuity": "The first conjunct establishes the existence of a normalized series satisfying the full quotient identity. It makes explicit the generating series that the OEIS entry describes.",
+    "preparer": "site-publication-9375b8188c4ba137d5e86b02691fd2861608060e",
+    "reviewer": "site-review-5VdSrBScOgpcgUTixdinYBSXF-s2z3e0FNSyO8XSqik",
+    "source_sha256": "b16be04485abf96a1a147de65a8b783c279f5c5be35c983489c60ca935bda8a5",
+    "target_digest": "1e8181e7f08af9bce2a9adbf9df5f0938a01fbb7e0f0b07b626fce31fa2675a9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "COMMENTS, “Conjecture: a(n) == 1 (mod 3) for n >= 1, which has been verified for the initial 2305 terms.” The equation appears in NAME and FORMULA (1). See OFFSET and the opening EXAMPLE for the normalization.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the coefficient congruence in OEIS A377100. The cited TrureTuring theorem proves existence of a normalized rational solution and the integral residue-one conclusion at every positive index for every normalized solution.",
+    "revision": "9375b8188c4ba137d5e86b02691fd2861608060e",
+    "sha256": "b16be04485abf96a1a147de65a8b783c279f5c5be35c983489c60ca935bda8a5"
+  },
+  "source_digest": "b16be04485abf96a1a147de65a8b783c279f5c5be35c983489c60ca935bda8a5",
+  "sources": {
+    "README.md": {
+      "sha256": "b16be04485abf96a1a147de65a8b783c279f5c5be35c983489c60ca935bda8a5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\ndef hannaA377100IsGF (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 0 ∧ coeff 1 A = 1 ∧\n    (A : LaurentSeries ℚ) =\n      (PowerSeries.subst (X ^ 3 : PowerSeries ℚ) A : LaurentSeries ℚ) /\n          (PowerSeries.subst (X ^ 2 : PowerSeries ℚ) A : LaurentSeries ℚ) +\n        (A : LaurentSeries ℚ) ^ 2\n\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℚ, hannaA377100IsGF A) ∧\n    ∀ A : PowerSeries ℚ, hannaA377100IsGF A →\n      ∀ n : ℕ, 1 ≤ n → ∃ m : ℤ, coeff n A = (m : ℚ) ∧ Int.ModEq 3 m 1\n",
+    "state": "preparing",
+    "target_digest": "1e8181e7f08af9bce2a9adbf9df5f0938a01fbb7e0f0b07b626fce31fa2675a9"
+  },
+  "target_id": "proposition"
+}
